@@ -39,11 +39,11 @@ let test_data = [
     function_files: ['handler.rb'], include_functions: ['Hello'], exclude_functions:[] },
 
   { folder: 'basic-with-gemfile-lock', gem_zip_dirs: ['/','/bin/','/build_info/','/doc/','/extensions/', '/gems/',
-    '/specifications/','/gems/httparty-0.18.1/', '/gems/mime-types-data-3.2020.1104/', '/gems/multi_xml-0.6.0/', '/gems/mime-types-3.3.1/'],
+    '/specifications/','/gems/httparty-0.25.1/', '/gems/csv-3.3.7/', '/gems/multi_xml-0.9.1/', '/gems/mini_mime-1.1.5/'],
     function_files: ['Gemfile', 'Gemfile.lock', 'handler.rb'], include_functions: ['Hello'], exclude_functions:[], check_version: true },
 
   { folder: 'use-docker-with-gemfile-lock', gem_zip_dirs: ['/','/bin/','/build_info/','/doc/','/extensions/', '/gems/',
-    '/plugins/', '/specifications/','/gems/httparty-0.18.1/', '/gems/mime-types-data-3.2020.1104/', '/gems/multi_xml-0.6.0/', '/gems/mime-types-3.3.1/'],
+    '/plugins/', '/specifications/','/gems/httparty-0.25.1/', '/gems/csv-3.3.7/', '/gems/multi_xml-0.9.1/', '/gems/mini_mime-1.1.5/'],
     function_files: ['Gemfile', 'Gemfile.lock', 'handler.rb'], include_functions: ['Hello'], exclude_functions:[], check_version: true },
 
   { folder: 'basic-ignore-gemfile-lock', gem_zip_dirs: ['/','/bin/','/build_info/','/doc/','/extensions/', '/gems/',
@@ -55,8 +55,8 @@ let test_data = [
     function_files: ['handler.rb'], include_functions: ['Hello'], exclude_functions:[], check_version: true },
 
   { folder: 'bundler-require-all', gem_zip_dirs: ['/','/bin/','/build_info/','/doc/','/extensions/', '/plugins/',
-    '/gems/', '/specifications/','/gems/httparty-0.18.1/', '/gems/mime-types-data-3.2020.1104/', '/gems/multi_xml-0.6.0/', '/gems/mime-types-3.3.1/',
-    '/gems/nokogiri-1.11.3-x86_64-linux/', '/gems/racc-1.5.2/', '/extensions/x86_64-linux/', '/gems/mini_portile2-2.5.1/' ],
+    '/gems/', '/specifications/','/gems/httparty-0.25.1/', '/gems/csv-3.3.7/', '/gems/multi_xml-0.9.1/', '/gems/mini_mime-1.1.5/',
+    '/gems/nokogiri-1.19.7-x86_64-linux-gnu/', '/gems/racc-1.8.1/' ],
     function_files: ['Gemfile', 'Gemfile.lock', 'handler.rb'], include_functions: ['Hello'], exclude_functions:[], check_version: true },
 
   { folder: 'use-docker-with-environment', gem_zip_dirs: ['/','/bin/','/build_info/','/doc/','/extensions/', '/gems/', '/plugins/',
@@ -86,6 +86,11 @@ describe('serverless package', function () {
       if (!['use-docker','basic'].includes(folder)) {
         env.SLS_DEBUG = '*'
       }
+      // run serverless without an AWS account: fake keys and a CloudFormation stub (test/stub-aws.js)
+      env.AWS_ACCESS_KEY_ID = env.AWS_ACCESS_KEY_ID || 'test'
+      env.AWS_SECRET_ACCESS_KEY = env.AWS_SECRET_ACCESS_KEY || 'test'
+      env.AWS_REGION = env.AWS_REGION || 'us-east-1'
+      env.NODE_OPTIONS = '--require ' + path.resolve(__dirname, 'stub-aws.js')
       options= {cwd: context_path, encoding : 'utf8',env: env }
       runCommand('npm',['link','serverless-ruby-layer'],options)
       runCommand('serverless',['package'],options)
