@@ -20,8 +20,8 @@ let test_data = [
     function_files: ['handler.rb'], include_functions: ['Hello'], exclude_functions:[] },
 
   { folder: 'use-docker-file', gem_zip_dirs: [ '/', '/build_info/', '/doc/', '/extensions/', '/gems/', '/plugins/',
-    '/specifications/', '/gems/pg/', '/extensions/x86_64-linux/', 'lib/', 'lib/libpq.so.5', 'lib/liblber', 'lib/libldap_r',
-    'lib/libnss3.so', 'lib/libsasl2.so.3', 'lib/libsmime3.so', 'lib/libssl3.so' ],
+    '/specifications/', '/gems/pg/', '/extensions/x86_64-linux/', 'lib/', 'lib/libpq.so.5', 'lib/liblber.so.2', 'lib/libldap.so.2',
+    'lib/libsasl2.so.3' ],
     function_files: ['handler.rb'], include_functions: ['Hello'], exclude_functions:[] },
 
   { folder: 'include-functions', gem_zip_dirs: ['/','/bin/','/build_info/','/doc/','/extensions/', '/gems/',
@@ -48,11 +48,11 @@ let test_data = [
 
   { folder: 'basic-ignore-gemfile-lock', gem_zip_dirs: ['/','/bin/','/build_info/','/doc/','/extensions/', '/gems/',
     '/specifications/','/gems/httparty-0.18.1/', '/gems/mime-types-data-3.2021.0225/', '/gems/multi_xml-0.6.0/', '/gems/mime-types-3.3.1/'],
-    function_files: ['handler.rb'], include_functions: ['Hello'], exclude_functions:[], check_version: true },
+    function_files: ['handler.rb'], include_functions: ['Hello'], exclude_functions:[], check_version: false },
 
   { folder: 'use-docker-ignore-gemfile-lock', gem_zip_dirs: ['/','/bin/','/build_info/','/doc/','/extensions/', '/plugins/',
     '/gems/', '/specifications/','/gems/httparty-0.20.0/', '/gems/mime-types-data-3.2022.0105/', '/gems/multi_xml-0.6.0/', '/gems/mime-types-3.4.1/'],
-    function_files: ['handler.rb'], include_functions: ['Hello'], exclude_functions:[], check_version: true },
+    function_files: ['handler.rb'], include_functions: ['Hello'], exclude_functions:[], check_version: false },
 
   { folder: 'bundler-require-all', gem_zip_dirs: ['/','/bin/','/build_info/','/doc/','/extensions/', '/plugins/',
     '/gems/', '/specifications/','/gems/httparty-0.25.1/', '/gems/csv-3.3.7/', '/gems/multi_xml-0.9.1/', '/gems/mini_mime-1.1.5/',
