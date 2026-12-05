@@ -8,6 +8,7 @@
 * arm64 (Graviton) support: with `provider.architecture: arm64`, `use_docker` builds with the arm64 AWS SAM image and
   the layer is marked arm64 ([#96](https://github.com/navarasu/serverless-ruby-layer/issues/96))
 * The layer lists its compatible architecture
+* CI moved from CircleCI to GitHub Actions; releases publish to npm from a `v*` tag
 * Works with Serverless Framework v4 and osls: logs through the framework's log utility and uses `package.patterns`
   instead of the deprecated `package.exclude`
 * Examples and docs moved to `ruby3.4` (AWS deprecated `ruby3.2`)

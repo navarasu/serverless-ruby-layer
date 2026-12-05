@@ -1,0 +1,23 @@
+name: Publish
+
+# Tag a release (git tag v1.8.0 && git push origin v1.8.0) to publish it to npm.
+# Uses npm trusted publishing: no token, set up once on npmjs.com (package Settings > Trusted publishing).
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
+      - run: npm publish --provenance --access public
