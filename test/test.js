@@ -92,18 +92,34 @@ describe('serverless package', function () {
       let dot_serverless_path = path.join(context_path,'.serverless')
       let layer_zip_path = path.join(dot_serverless_path,'ruby_layer','gemLayer.zip')
       let function_zip_path = path.join(dot_serverless_path,`${folder}.zip`)
-      value = readZip(function_zip_path)
+      const checks = [];
+      checks.push(readZip(function_zip_path)
         .then(function(data){
           assert.deepEqual(function_files,data)
-        })
-      run_time = folder.endsWith('pg-old')? '2.7': '3.2'
-      value = readZip(layer_zip_path)
+        }))
+      run_time = folder.endsWith('pg-old')? '2.7': '3.4'
+      checks.push(readZip(layer_zip_path)
         .then(function(data){
-          if (!check_version) {
-            data = data.map(data => data.replace(/-\d.*\d/g, ''))
+          // Gems without a Gemfile.lock resolve to whatever is newest, so check the layout and the
+          // Gemfile's own gems rather than the exact dependency list
+          const names = data.map(d => d.replace(/-\d[^/]*/g, ''))
+          const gem_root = 'ruby/gems/'+run_time+'.0'
+          assert.ok(names.includes('ruby/gems/'), 'gems are under ruby/gems/')
+          for (const dir of ['/gems/', '/specifications/']) assert.ok(names.includes(gem_root+dir), gem_root+dir)
+          const gemfile = fs.readFileSync(path.join(context_path, 'Gemfile'), 'utf8')
+          for (const [, gem] of gemfile.matchAll(/^gem ['"]([^'"]+)/gm)) {
+            assert.ok(names.some(n => n.startsWith(gem_root+'/gems/'+gem)), 'gem '+gem+' in layer')
           }
-          assert.deepEqual(gem_zip_dirs.map(data => data.startsWith('lib')? data : 'ruby/gems/'+run_time+'.0'+data).concat(['ruby/', 'ruby/gems/']).sort(),data.sort())
-        })
+          for (const lib of gem_zip_dirs.filter(d => d.startsWith('lib'))) {
+            assert.ok(data.some(d => d.startsWith(lib)), lib)
+          }
+          assert.ok(!data.some(d => d.includes('/cache/')), 'no gem cache in layer')
+          if (check_version) {
+            for (const dir of gem_zip_dirs.filter(d => d.startsWith('/gems/') && /\d/.test(d))) {
+              assert.ok(data.includes(gem_root+dir), 'locked '+dir)
+            }
+          }
+        }))
       let serverless_config = JSON.parse(fs.readFileSync(path.join(dot_serverless_path,'serverless-state.json')));
       assert.deepEqual(serverless_config['service']['layers']['gem']['package']['artifact'], path.resolve(layer_zip_path))
       cloud_resource = serverless_config['service']['provider']['compiledCloudFormationTemplate']['Resources']
@@ -126,6 +142,7 @@ describe('serverless package', function () {
         assert.equal(func_properties['Layers'],undefined)
         assert.equal(func_properties['Environment'],undefined)
       })
+      return Promise.all(checks)
   });
 });
 });
