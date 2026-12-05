@@ -12,7 +12,7 @@ jobs:
       - setup_remote_docker:
           version: 19.03.13
       - node/install-packages
-      - run: sudo npm install -g serverless
+      - run: sudo npm install -g serverless@3
       - run: sudo chown -R circleci:circleci /home/circleci/project/
       - run: sudo chown -R circleci:circleci  /usr/local/lib/node_modules/
       - run: npm test

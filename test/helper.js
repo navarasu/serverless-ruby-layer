@@ -27,7 +27,7 @@ function readZip(filePath){
                 .then(function (zip) {
                     let check = []
                     zip.forEach(function (relativePath, file){
-                      if (file.dir && relativePath.split(path.sep).length <= 5){
+                      if (file.dir && relativePath.split(path.sep).length <= 6){
                           check.push(relativePath)
                       } else if (relativePath.split(path.sep).length <= 1) {
                             check.push(relativePath)
