@@ -1,5 +1,14 @@
 # Release notes
 
+### [1.8.0](https://www.npmjs.com/package/serverless-ruby-layer/v/1.8.0)
+### arm64 and AWS SDK Release
+* Gems are packed into `ruby/gems/<version>` in the layer, the path Lambda's Ruby runtimes already search, so
+  the plugin no longer sets `GEM_PATH`. The AWS SDK gems that come with the runtime (`aws-sdk-*`) load again on
+  Ruby 3.2+ ([#98](https://github.com/navarasu/serverless-ruby-layer/issues/98))
+* arm64 (Graviton) support: with `provider.architecture: arm64`, `use_docker` builds with the arm64 AWS SAM image and
+  the layer is marked arm64 ([#96](https://github.com/navarasu/serverless-ruby-layer/issues/96))
+* The layer lists its compatible architecture
+
 ### [1.7.0](https://www.npmjs.com/package/serverless-ruby-layer/v/1.7.0)
 ### Ruby 3.2 Support Release
 * Replace deprecated Docker image with AWS base image for Lambda
