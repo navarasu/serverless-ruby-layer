@@ -14,8 +14,17 @@ class ServerlessRubyBundler {
     );
     return options;
   }
-  constructor(serverless) {
+  constructor(serverless, cliOptions, utils) {
     this.serverless = serverless;
+    // serverless.cli.log is gone in Serverless v4: use the log util it passes in, then cli.log, then console
+    const log = utils && utils.log;
+    this.cli = {
+      log: (msg) => {
+        if (log) return log.notice ? log.notice(msg) : log(msg);
+        if (serverless.cli && serverless.cli.log) return serverless.cli.log(msg);
+        console.log(msg);
+      },
+    };
     this.servicePath = this.serverless.config.servicePath;
     this.warningLogged = false;
 
