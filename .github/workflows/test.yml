@@ -25,3 +25,5 @@ jobs:
       # Serverless v4 needs a login, so the tests package with v3 and with osls (the open source fork)
       - run: npm install -g ${{ matrix.framework }}
       - run: npm test
+        env:
+          FRAMEWORK: ${{ startsWith(matrix.framework, 'osls') && 'osls' || 'serverless' }}

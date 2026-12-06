@@ -13,7 +13,7 @@ It auto-configures the AWS lambda layer and RUBY_PATH to all the functions.
 
 ## Install
 
-Works with Serverless Framework v3 and v4 (and the [osls](https://github.com/oss-serverless/osls) fork), and the Lambda Ruby runtimes (`ruby3.3`, `ruby3.4`, `ruby4.0`) on x86_64 and arm64. Deprecated runtimes (`ruby2.7`, `ruby3.2`) still build.
+Works with Serverless Framework v3 and v4 (and the [osls](https://github.com/oss-serverless/osls) fork), and the Lambda Ruby runtimes (`ruby3.3`, `ruby3.4`, `ruby4.0`) on x86_64 and arm64. Deprecated runtimes (`ruby2.7`, `ruby3.2`) still build on Serverless v3; osls v4 rejects them. CI tests Serverless v3 and osls; v4 needs a Serverless login, so it is not covered by CI yet.
 
 Install ⚡️ [serverless](https://www.serverless.com/). Refer [here](https://www.serverless.com/framework/docs/getting-started/) for serverless installation instructions.
 

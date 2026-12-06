@@ -83,6 +83,8 @@ describe('serverless package', function () {
   test_data.forEach(({folder, gem_zip_dirs,function_files, include_functions, exclude_functions, check_version }) => {
     it (`should bundle gem and configure layer for ${folder} example`, function() { 
       this.timeout(240000);
+      // osls v4 rejects deprecated runtimes like ruby2.7 in serverless.yml
+      if (process.env.FRAMEWORK == 'osls' && folder.endsWith('pg-old')) this.skip()
       let context_path = path.join(this.test_path, folder)
       let env = process.env
       if (!['use-docker','basic'].includes(folder)) {
