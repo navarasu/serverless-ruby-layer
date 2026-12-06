@@ -1,0 +1,16 @@
+service: use-docker-ruby4
+
+plugins:
+  - serverless-ruby-layer
+
+custom:
+  rubyLayer:
+    use_docker: true
+
+provider:
+  name: aws
+  runtime: ruby4.0
+
+functions:
+  hello:
+    handler: handler.hello
