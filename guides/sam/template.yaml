@@ -1,0 +1,27 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Ruby on Lambda - gems in a layer, built and deployed with AWS SAM
+
+Resources:
+  GemLayer:
+    Type: AWS::Serverless::LayerVersion
+    Properties:
+      ContentUri: layer/
+      CompatibleRuntimes: [ruby3.4]
+      CompatibleArchitectures: [arm64]
+    Metadata:
+      BuildMethod: makefile # SAM's ruby3.4 builder puts layer gems where Lambda doesn't look
+      BuildArchitecture: arm64
+
+  HelloFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: function/
+      Handler: handler.hello
+      Runtime: ruby3.4
+      Architectures: [arm64]
+      Layers: [!Ref GemLayer]
+
+Outputs:
+  HelloFunction:
+    Value: !Ref HelloFunction
