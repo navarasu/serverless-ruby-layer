@@ -8,6 +8,11 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        framework: [serverless@3, osls]
+    name: test (${{ matrix.framework }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,6 +22,8 @@ jobs:
         with:
           ruby-version: "3.4"
       - run: npm ci
-      # Serverless v4 needs a login, so the tests package with v3
-      - run: npm install -g serverless@3
+      # Serverless v4 needs a login, so the tests package with v3 and with osls (the open source fork)
+      - run: npm install -g ${{ matrix.framework }}
       - run: npm test
+        env:
+          FRAMEWORK: ${{ startsWith(matrix.framework, 'osls') && 'osls' || 'serverless' }}

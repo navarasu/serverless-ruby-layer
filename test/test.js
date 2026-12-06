@@ -63,6 +63,8 @@ let test_data = [
     '/specifications/','/extensions/x86_64-linux/','/gems/httparty/', '/gems/mime-types-data/', '/gems/multi_xml/', '/gems/mime-types/',
     '/gems/nokogiri/', '/gems/mini_portile2/'], function_files: ['handler.rb'], include_functions: ['Hello'], exclude_functions:[] },
 
+  { folder: 'use-docker-ruby4', gem_zip_dirs: [], function_files: ['handler.rb'], include_functions: ['Hello'], exclude_functions:[] },
+
   { folder: 'use-docker-file-with-environment', gem_zip_dirs: ['/','/bin/','/build_info/','/doc/','/extensions/', '/gems/', '/plugins/',
     '/specifications/','/extensions/x86_64-linux/','/gems/httparty/', '/gems/mime-types-data/', '/gems/multi_xml/', '/gems/mime-types/',
     '/gems/nokogiri/', '/gems/mini_portile2/'], function_files: ['handler.rb'], include_functions: ['Hello'], exclude_functions:[] },
@@ -81,6 +83,8 @@ describe('serverless package', function () {
   test_data.forEach(({folder, gem_zip_dirs,function_files, include_functions, exclude_functions, check_version }) => {
     it (`should bundle gem and configure layer for ${folder} example`, function() { 
       this.timeout(240000);
+      // osls v4 rejects deprecated runtimes like ruby2.7 in serverless.yml
+      if (process.env.FRAMEWORK == 'osls' && folder.endsWith('pg-old')) this.skip()
       let context_path = path.join(this.test_path, folder)
       let env = process.env
       if (!['use-docker','basic'].includes(folder)) {
@@ -102,7 +106,7 @@ describe('serverless package', function () {
         .then(function(data){
           assert.deepEqual(function_files,data)
         }))
-      run_time = folder.endsWith('pg-old')? '2.7': '3.4'
+      run_time = fs.readFileSync(path.join(context_path, 'serverless.yml'), 'utf8').match(/runtime: ruby([\d.]+)/)[1]
       checks.push(readZip(layer_zip_path)
         .then(function(data){
           // Gems without a Gemfile.lock resolve to whatever is newest, so check the layout and the

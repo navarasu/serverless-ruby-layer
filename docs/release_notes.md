@@ -12,6 +12,7 @@
 * Works with Serverless Framework v4 and osls: logs through the framework's log utility and uses `package.patterns`
   instead of the deprecated `package.exclude`
 * Examples and docs moved to `ruby3.4` (AWS deprecated `ruby3.2`)
+* `ruby4.0` support, tested in CI along with osls v4 and Serverless v3
 
 ### [1.7.0](https://www.npmjs.com/package/serverless-ruby-layer/v/1.7.0)
 ### Ruby 3.2 Support Release
