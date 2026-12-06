@@ -1,0 +1,5 @@
+source "https://rubygems.org"
+
+gem "mysql2"
+gem "trilogy"
+gem "bigdecimal" # trilogy loads it, and Ruby 3.4 no longer ships it as a default gem

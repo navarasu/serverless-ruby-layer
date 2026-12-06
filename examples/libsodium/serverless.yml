@@ -1,0 +1,21 @@
+service: libsodium
+
+plugins:
+  - serverless-ruby-layer
+
+provider:
+  name: aws
+  runtime: ruby3.4
+  architecture: arm64
+
+custom:
+  rubyLayer:
+    use_docker: true
+    docker_yums:
+      - libsodium
+    native_libs:
+      - /usr/lib64/libsodium.so.26 # rbnacl opens it at runtime
+
+functions:
+  hello:
+    handler: handler.hello

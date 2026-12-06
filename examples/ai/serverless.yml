@@ -1,0 +1,17 @@
+service: ai
+
+plugins:
+  - serverless-ruby-layer
+
+provider:
+  name: aws
+  runtime: ruby3.4
+  architecture: arm64
+
+custom:
+  rubyLayer:
+    use_docker: true # tiktoken_ruby is a Rust extension with ready Linux builds
+
+functions:
+  hello:
+    handler: handler.hello
