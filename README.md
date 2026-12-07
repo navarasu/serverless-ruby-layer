@@ -6,7 +6,7 @@
 <br>Ruby
 </h1>
 
-[![serverless](https://img.shields.io/badge/serverless-v3%20%7C%20v4%20%7C%20osls-fd5750)](https://www.serverless.com)  [![npm](https://img.shields.io/npm/v/serverless-ruby-layer.svg)](https://www.npmjs.com/package/serverless-ruby-layer) [![Test](https://github.com/navarasu/serverless-ruby-layer/actions/workflows/test.yml/badge.svg)](https://github.com/navarasu/serverless-ruby-layer/actions/workflows/test.yml) [![Coverage Status](https://coveralls.io/repos/github/navarasu/serverless-ruby-layer/badge.svg?branch=master)](https://coveralls.io/github/navarasu/serverless-ruby-layer?branch=master) [![MIT License](https://img.shields.io/npm/l/serverless-ruby-layer)](https://github.com/navarasu/serverless-ruby-layer/blob/master/LICENSE)
+[![serverless](https://img.shields.io/badge/serverless-v3%20%7C%20v4-fd5750)](https://www.serverless.com)  [![npm](https://img.shields.io/npm/v/serverless-ruby-layer.svg)](https://www.npmjs.com/package/serverless-ruby-layer) [![Test](https://github.com/navarasu/serverless-ruby-layer/actions/workflows/test.yml/badge.svg)](https://github.com/navarasu/serverless-ruby-layer/actions/workflows/test.yml) [![Coverage Status](https://coveralls.io/repos/github/navarasu/serverless-ruby-layer/badge.svg?branch=master)](https://coveralls.io/github/navarasu/serverless-ruby-layer?branch=master) [![MIT License](https://img.shields.io/npm/l/serverless-ruby-layer)](https://github.com/navarasu/serverless-ruby-layer/blob/master/LICENSE)
 
 **Ruby on Lambda**: Ruby gems and native libraries on AWS Lambda.
 
