@@ -1,5 +1,5 @@
 require "bcrypt"
 
 def hello(event:, context:)
-  { bcrypt: BCrypt::VERSION, matches: BCrypt::Password.create("secret") == "secret" }
+  { bcrypt: Gem.loaded_specs["bcrypt"].version.to_s, matches: BCrypt::Password.create("secret") == "secret" }
 end
