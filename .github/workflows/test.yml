@@ -22,6 +22,8 @@ jobs:
         with:
           ruby-version: "3.4"
       - run: npm ci
+      # the mysql example builds for arm64
+      - uses: docker/setup-qemu-action@v3
       # Serverless v4 needs a login, so the tests package with v3 and with osls (the open source fork)
       - run: npm install -g ${{ matrix.framework }}
       - run: npm test
