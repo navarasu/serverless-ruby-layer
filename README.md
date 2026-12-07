@@ -1,18 +1,18 @@
 <h1>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://navarasu.com/ruby-on-lambda/logo-dark.svg">
-  <img height="64" alt="Ruby on Lambda" src="https://navarasu.com/ruby-on-lambda/logo.svg">
+  <img height="64" alt="Ruby on Lambda" src="https://navarasu.com/ruby-on-lambda/logo-card.svg">
 </picture>
 <br>Ruby
 </h1>
 
-[![serverless](http://public.serverless.com/badges/v3.svg)](http://www.serverless.com)  [![npm](https://img.shields.io/npm/v/serverless-ruby-layer.svg)](https://www.npmjs.com/package/serverless-ruby-layer) [![Test](https://github.com/navarasu/serverless-ruby-layer/actions/workflows/test.yml/badge.svg)](https://github.com/navarasu/serverless-ruby-layer/actions/workflows/test.yml) [![Coverage Status](https://coveralls.io/repos/github/navarasu/serverless-ruby-layer/badge.svg?branch=master)](https://coveralls.io/github/navarasu/serverless-ruby-layer?branch=master) [![MIT License](https://img.shields.io/npm/l/serverless-ruby-layer)](https://github.com/navarasu/serverless-ruby-layer/blob/master/LICENSE)
+[![serverless](https://img.shields.io/badge/serverless-v3%20%7C%20v4%20%7C%20osls-fd5750)](https://www.serverless.com)  [![npm](https://img.shields.io/npm/v/serverless-ruby-layer.svg)](https://www.npmjs.com/package/serverless-ruby-layer) [![Test](https://github.com/navarasu/serverless-ruby-layer/actions/workflows/test.yml/badge.svg)](https://github.com/navarasu/serverless-ruby-layer/actions/workflows/test.yml) [![Coverage Status](https://coveralls.io/repos/github/navarasu/serverless-ruby-layer/badge.svg?branch=master)](https://coveralls.io/github/navarasu/serverless-ruby-layer?branch=master) [![MIT License](https://img.shields.io/npm/l/serverless-ruby-layer)](https://github.com/navarasu/serverless-ruby-layer/blob/master/LICENSE)
 
 **Ruby on Lambda**: Ruby gems and native libraries on AWS Lambda.
 
 `serverless-ruby-layer` is a Serverless plugin which bundles the gems from your `Gemfile` into a Lambda layer while running `serverless deploy`, and attaches the layer to your functions.
 
-It works with Serverless Framework v3 and v4 (and the [osls](https://github.com/oss-serverless/osls) fork), the Lambda Ruby runtimes `ruby3.3`, `ruby3.4` and `ruby4.0`, on x86_64 and arm64. Deprecated runtimes (`ruby2.7`, `ruby3.2`) still build on Serverless v3; osls v4 rejects them. CI tests Serverless v3 and osls; v4 needs a Serverless login, so it is not covered by CI yet.
+It works with Serverless Framework v3 and v4 (and the [osls](https://github.com/oss-serverless/osls) fork), the Lambda Ruby runtimes `ruby3.3`, `ruby3.4` and `ruby4.0`, on x86_64 and arm64. Deprecated runtimes (`ruby2.7`, `ruby3.2`) still build on Serverless v3; osls v4 rejects them.
 
 **Documentation: [navarasu.com/ruby-on-lambda](https://navarasu.com/ruby-on-lambda/)**
 
