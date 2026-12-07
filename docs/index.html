@@ -2,98 +2,34 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Ruby Layer</title>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-  <meta name="description" content="Description">
-  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-  <meta name="keywords" content="serverless,serverless plugin,aws-lambda,aws lambda ruby,aws layersaws,aws layer,ruby gem,ruby,serverless,serverless ruby,serverless ruby layer,gemfile,bundler">
-  <meta name="description" content="A Serverless Plugin to bundle ruby gems from Gemfile and deploy it to the lambda layer automatically while running serverless deploy.">
-  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify-darklight-theme/dist/docsify-themeable/style.min.css" type="text/css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify-themeable/dist/css/theme-simple.css" title="light">
-  <link rel="stylesheet alternative" href="https://cdn.jsdelivr.net/npm/docsify-themeable/dist/css/theme-simple-dark.css" title="dark">
-  <link rel="stylesheet" href="theme-custom.css">
+  <title>serverless-ruby-layer docs moved to Ruby on Lambda</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://navarasu.com/ruby-on-lambda/">
+  <script>
+    // The old docsify pages were #/<page> URLs; send each to the matching page on the new site.
+    var site = "https://navarasu.com/ruby-on-lambda/";
+    var pages = {
+      "": "", "home": "", "README": "",
+      "quickstart": "quickstart/",
+      "configuration": "configuration/",
+      "usage_examples": "configuration/",
+      "main": "configuration/",
+      "use_local_bundler": "quickstart/",
+      "use_docker": "configuration/#use-docker",
+      "use_docker_with_yums": "configuration/#docker-yums-and-native-libs",
+      "environment": "configuration/#environment",
+      "use_docker_file": "configuration/#docker-file",
+      "include_exclude": "configuration/#include-functions-and-exclude-functions",
+      "exclude_dev_test_gems": "configuration/#gemfile-groups",
+      "bundler_require_all": "configuration/#gemfile-lock",
+      "release_notes": "release-notes/"
+    };
+    var page = location.hash.replace(/^#\/?/, "").split("?")[0].replace(/\.md$/, "").split("/").pop();
+    location.replace(site + (page in pages ? pages[page] : ""));
+  </script>
 </head>
 <body>
-  <div id="app">Loading ...</div>
-  <script>
-    window.$docsify = {
-      homepage: 'home.md',
-      search: 'auto',
-      loadNavbar: true,
-      loadSidebar: true,
-      subMaxLevel: 1,
-      maxLevel: 1,
-      auto2top: true,
-      name: '<div class="side-bar-logo">&nbsp;</div>',
-      themeColor: '#da4437',
-      alias: {
-        '/usage_examples.?': '/usage_examples/main',
-        '/use_local_bundler': '/usage_examples/use_local_bundler',
-        '/use_docker': '/usage_examples/use_docker',
-        '/use_docker_with_yums': '/usage_examples/use_docker_with_yums',
-        '/environment': '/usage_examples/environment',
-        '/use_docker_file': '/usage_examples/use_docker_file',
-        '/include_exclude': '/usage_examples/include_exclude',
-        '/exclude_dev_test_gems': '/usage_examples/exclude_dev_test_gems',
-        '/bundler_require_all': '/usage_examples/bundler_require_all'
-      },
-      search: {
-        noData: {
-          '/': 'No results!'
-        },
-        paths: 'auto',
-        placeholder: {
-          '/': 'Search'
-        }
-      },
-      themeable: {
-          responsiveTables: true,
-          readyTransition: true 
-      }, 
-      darklightTheme: {
-          dark: {
-            toogleImage : 'url(https://cdn.jsdelivr.net/npm/docsify-darklight-theme@latest/icons/sun.svg)',
-            logoImage : 'url(assets/serverless-ruby-layer-wh.png)'
-          },
-          light: {
-             toogleImage : 'url(https://cdn.jsdelivr.net/npm/docsify-darklight-theme@latest/icons/moon.svg)',
-             logoImage : 'url(assets/serverless-ruby-layer.png)'
-          }
-      },
-      tabs: {
-        persist: false,
-        sync: false,
-          theme: 'classic'
-
-      },
-      plugins: [
-        function(hook) {
-          var footer = [
-            '<footer style="text-align: center;margin-top: 50px;">',
-            '<span> Navarasu &copy; 2020 </span>',
-            '</footer>'
-          ].join('');
-
-          hook.afterEach(function(html) {
-            return html + footer;
-          });
-        }
-      ],
-    }
-  </script>
-  <script src="//unpkg.com/docsify/lib/docsify.min.js"></script>
-  <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify-themeable"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify-tabs"></script>
-  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.20.0/components/prism-bash.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.20.0/components/prism-yaml.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.20.0/components/prism-ruby.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.20.0/components/prism-docker.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify-pagination@2/dist/docsify-pagination.min.js"></script>
-  <script src="//cdn.jsdelivr.net/npm/docsify-darklight-theme@3/dist/docsify-themeable/main.min.js" type="text/javascript"></script>
-  <script src="//cdn.jsdelivr.net/npm/docsify-darklight-theme@3/dist/docsify-themeable/index.min.js" type="text/javascript">
-  </script>
+  <p>The docs moved to <a href="https://navarasu.com/ruby-on-lambda/">navarasu.com/ruby-on-lambda</a>.
+  Docs for v1.7 are at <a href="https://navarasu.com/ruby-on-lambda/v1.7/">navarasu.com/ruby-on-lambda/v1.7</a>.</p>
 </body>
 </html>
