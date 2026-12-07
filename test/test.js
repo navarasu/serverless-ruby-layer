@@ -86,7 +86,8 @@ describe('serverless package', function () {
 
   test_data.forEach(({folder, gem_zip_dirs,function_files, include_functions, exclude_functions, check_version }) => {
     it (`should bundle gem and configure layer for ${folder} example`, function() { 
-      this.timeout(240000);
+      // mysql builds arm64, emulated with qemu on the x86 CI runner (~8 min there, 25 s on arm64)
+      this.timeout(folder == 'mysql' ? 900000 : 240000);
       // osls v4 rejects deprecated runtimes like ruby2.7 in serverless.yml
       if (process.env.FRAMEWORK == 'osls' && folder.endsWith('pg-old')) this.skip()
       let context_path = path.join(this.test_path, folder)
