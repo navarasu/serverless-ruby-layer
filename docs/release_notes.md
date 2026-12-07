@@ -13,6 +13,7 @@
   instead of the deprecated `package.exclude`
 * Examples and docs moved to `ruby3.4` (AWS deprecated `ruby3.2`)
 * `ruby4.0` support, tested in CI along with osls v4 and Serverless v3
+* `docker_yums` installs with `dnf` on the Amazon Linux 2023 build images (ruby3.3 and newer), which have no `yum`
 
 ### [1.7.0](https://www.npmjs.com/package/serverless-ruby-layer/v/1.7.0)
 ### Ruby 3.2 Support Release
