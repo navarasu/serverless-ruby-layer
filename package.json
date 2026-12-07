@@ -44,7 +44,7 @@
     "package.json",
     "README.md"
   ],
-  "homepage": "https://navarasu.github.io/serverless-ruby-layer",
+  "homepage": "https://navarasu.com/ruby-on-lambda/",
   "dependencies": {
     "bluebird": "^3.5.5",
     "fs-extra": "^8.1.0",
