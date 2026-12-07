@@ -22,7 +22,18 @@ It works with Serverless Framework v3 and v4 (and the [osls](https://github.com/
 sls plugin install -n serverless-ruby-layer
 ```
 
-## Example
+## Gemfile
+
+List your gems in a `Gemfile`, next to `serverless.yml`:
+
+```ruby
+source "https://rubygems.org"
+
+gem "nokogiri"
+gem "pg"
+```
+
+Add the plugin and `use_docker: true` to `serverless.yml`:
 
 ```yml
 service: quickstart
@@ -44,11 +55,11 @@ functions:
     handler: handler.hello
 ```
 
-`use_docker: true` builds the gems in the Lambda build image, so native gems work. Running `sls deploy` deploys the gems in the `Gemfile` to a layer, and `handler.rb` can `require` them.
+`use_docker: true` builds the gems in the Lambda build image, so native gems like `nokogiri` and `pg` work. Running `sls deploy` bundles the gems in the `Gemfile` into a layer, attaches it to your functions, and `handler.rb` can `require` them.
 
 ## Usage
 
-Options go under `custom.rubyLayer` in `serverless.yml`. Each use case has a tested example:
+Options go under `custom.rubyLayer` in `serverless.yml`. Each use case has a tested example in [examples](https://github.com/navarasu/serverless-ruby-layer/tree/master/examples):
 
 | Use case | Option | Example | Docs |
 |---|---|---|---|
@@ -64,9 +75,17 @@ Options go under `custom.rubyLayer` in `serverless.yml`. Each use case has a tes
 
 All options: [Plugin options](https://navarasu.com/ruby-on-lambda/quickstart/#options)
 
-## Gems that need help on Lambda
+## Bundler
 
-Each page has the error you'll see, the fix, and tested examples for the Serverless Framework, AWS SAM, AWS CDK, Terraform and container images:
+The plugin runs `bundle install` with your `Gemfile` (and `Gemfile.lock`, if there is one), in the Lambda build image when `use_docker` is set, or with your local Ruby and Bundler otherwise. The `development` and `test` groups are skipped. With `use_docker`, the Bundler version from `Gemfile.lock` is installed first.
+
+## Layer
+
+The layer zip holds the gems in `ruby/gems/<version>` (for example `ruby/gems/3.4.0`) and native libraries in `lib`. Lambda unpacks it to `/opt`, and the Ruby runtime already searches `/opt/ruby/gems/<version>` and `/opt/lib`, so no `GEM_PATH` or `LD_LIBRARY_PATH` is needed. The layer is marked with the function's runtime and architecture.
+
+## Gems
+
+Ruby gems that need help on Lambda. Each page has the error you'll see, the fix, and tested examples for the Serverless Framework, AWS SAM, AWS CDK, Terraform and container images:
 
 [pg](https://navarasu.com/ruby-on-lambda/gems/pg/) · [mysql2](https://navarasu.com/ruby-on-lambda/gems/mysql2/) · [trilogy](https://navarasu.com/ruby-on-lambda/gems/trilogy/) · [sqlite3](https://navarasu.com/ruby-on-lambda/gems/sqlite3/) · [nokogiri](https://navarasu.com/ruby-on-lambda/gems/nokogiri/) · [bcrypt](https://navarasu.com/ruby-on-lambda/gems/bcrypt/) · [oj](https://navarasu.com/ruby-on-lambda/gems/oj/) · [grpc](https://navarasu.com/ruby-on-lambda/gems/grpc/) · [rbnacl](https://navarasu.com/ruby-on-lambda/gems/rbnacl/) · [charlock_holmes](https://navarasu.com/ruby-on-lambda/gems/charlock_holmes/) · [hexapdf](https://navarasu.com/ruby-on-lambda/gems/hexapdf/) · [tiktoken_ruby](https://navarasu.com/ruby-on-lambda/gems/tiktoken_ruby/)
 
