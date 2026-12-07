@@ -1,0 +1,19 @@
+service: ruby-hexapdf
+
+plugins:
+  - serverless-ruby-layer
+
+provider:
+  name: aws
+  runtime: ruby3.4
+  architecture: arm64
+
+custom:
+  rubyLayer:
+    use_docker: true
+    docker_yums:
+      - openssl-devel
+
+functions:
+  hello:
+    handler: handler.hello

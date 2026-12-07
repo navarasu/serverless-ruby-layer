@@ -1,0 +1,202 @@
+[
+  {
+    "slug": "pg",
+    "name": "pg",
+    "about": "PostgreSQL client",
+    "gems": [
+      "pg"
+    ],
+    "requires": [
+      "pg"
+    ],
+    "use": "{ pg: PG::VERSION, libpq: PG.library_version }",
+    "fix": "Nothing extra. Recent pg releases (1.7.1 tested) ship a ready-built Linux gem with libpq inside, so a Linux build (Docker) is all it needs. Older guides that copy libpq.so into the layer are out of date."
+  },
+  {
+    "slug": "mysql2",
+    "name": "mysql2",
+    "about": "MySQL / MariaDB client",
+    "gems": [
+      "mysql2"
+    ],
+    "requires": [
+      "mysql2"
+    ],
+    "packages": [
+      "mariadb-connector-c-devel"
+    ],
+    "libs": [
+      "/usr/lib64/libmariadb.so.3"
+    ],
+    "use": "{ mysql2: Mysql2::VERSION, client: Mysql2::Client.info[:version] }",
+    "error": "mysql client is missing. You may need to 'sudo apt-get install libmariadb-dev', 'sudo apt-get install libmysqlclient-dev' or 'sudo yum install mysql-devel', and try again.",
+    "when": "build",
+    "fix": "Install `mariadb-connector-c-devel` in the build image so mysql2 compiles, then copy `libmariadb.so.3` into the layer's `lib/` folder. The Lambda runtime doesn't have it."
+  },
+  {
+    "slug": "trilogy",
+    "name": "trilogy",
+    "about": "MySQL client used by Rails",
+    "gems": [
+      "trilogy",
+      "bigdecimal"
+    ],
+    "requires": [
+      "bigdecimal",
+      "trilogy"
+    ],
+    "packages": [
+      "openssl-devel"
+    ],
+    "use": "{ trilogy: Trilogy::VERSION }",
+    "error": "cannot load such file -- bigdecimal",
+    "when": "runtime",
+    "fix": "Install `openssl-devel` in the build image (the build fails with `checking for pkg-config for openssl... not found` without it). Then add `gem \"bigdecimal\"` to the Gemfile and `require \"bigdecimal\"` before `require \"trilogy\"`: Ruby 3.4 no longer ships bigdecimal as a default gem, and trilogy loads it from C, which skips the layer's gem path."
+  },
+  {
+    "slug": "sqlite3",
+    "name": "sqlite3",
+    "about": "SQLite database",
+    "gems": [
+      "sqlite3"
+    ],
+    "requires": [
+      "sqlite3"
+    ],
+    "use": "{ sqlite3: SQLite3::VERSION, sqlite: SQLite3::Database.new(\":memory:\").get_first_value(\"select sqlite_version()\") }",
+    "fix": "Nothing extra. sqlite3 (2.10.2 tested) ships a ready-built Linux gem with SQLite inside."
+  },
+  {
+    "slug": "nokogiri",
+    "name": "nokogiri",
+    "about": "HTML and XML parser",
+    "gems": [
+      "nokogiri"
+    ],
+    "requires": [
+      "nokogiri"
+    ],
+    "use": "{ nokogiri: Nokogiri::VERSION, title: Nokogiri::HTML(\"<h1>Ruby on Lambda</h1>\").at(\"h1\").text }",
+    "fix": "Nothing extra. nokogiri ships ready-built Linux gems (x86_64 and aarch64) with libxml2 inside. Build on Linux so Bundler picks the Linux gem, not the macOS one."
+  },
+  {
+    "slug": "bcrypt",
+    "name": "bcrypt",
+    "about": "password hashing",
+    "gems": [
+      "bcrypt"
+    ],
+    "requires": [
+      "bcrypt"
+    ],
+    "use": "{ bcrypt: BCrypt::VERSION, matches: BCrypt::Password.create(\"secret\") == \"secret\" }",
+    "fix": "Nothing extra. bcrypt compiles in the build image with no system packages."
+  },
+  {
+    "slug": "oj",
+    "name": "oj",
+    "about": "fast JSON",
+    "gems": [
+      "oj"
+    ],
+    "requires": [
+      "oj"
+    ],
+    "use": "{ oj: Oj::VERSION, json: Oj.dump({ fast: true }, mode: :compat) }",
+    "fix": "Nothing extra. oj compiles in the build image with no system packages."
+  },
+  {
+    "slug": "grpc",
+    "name": "grpc",
+    "about": "gRPC and Protocol Buffers",
+    "gems": [
+      "grpc",
+      "google-protobuf"
+    ],
+    "requires": [
+      "grpc",
+      "google/protobuf"
+    ],
+    "use": "{ grpc: GRPC::VERSION, protobuf: Gem.loaded_specs[\"google-protobuf\"].version.to_s }",
+    "fix": "Nothing extra. grpc and google-protobuf ship ready-built Linux gems for x86_64 and aarch64."
+  },
+  {
+    "slug": "rbnacl",
+    "name": "rbnacl",
+    "about": "libsodium encryption",
+    "gems": [
+      "rbnacl"
+    ],
+    "requires": [
+      "rbnacl"
+    ],
+    "packages": [
+      "libsodium"
+    ],
+    "libs": [
+      "/usr/lib64/libsodium.so.26"
+    ],
+    "use": "{ rbnacl: RbNaCl::VERSION, roundtrip: (box = RbNaCl::SimpleBox.from_secret_key(RbNaCl::Random.random_bytes(32))).decrypt(box.encrypt(\"secret\")) }",
+    "error": "Could not open library 'sodium'",
+    "when": "runtime",
+    "fix": "rbnacl loads libsodium at runtime and the Lambda runtime doesn't have it. Install `libsodium` in the build image and copy `libsodium.so.26` into the layer's `lib/` folder."
+  },
+  {
+    "slug": "charlock_holmes",
+    "name": "charlock_holmes",
+    "about": "character encoding detection (ICU)",
+    "gems": [
+      "charlock_holmes"
+    ],
+    "requires": [
+      "charlock_holmes"
+    ],
+    "packages": [
+      "libicu-devel",
+      "gcc-c++",
+      "which"
+    ],
+    "libs": [
+      "/usr/lib64/libicudata.so.67",
+      "/usr/lib64/libicui18n.so.67",
+      "/usr/lib64/libicuuc.so.67",
+      "/usr/lib64/libicuio.so.67"
+    ],
+    "use": "{ charlock_holmes: CharlockHolmes::VERSION, detected: CharlockHolmes::EncodingDetector.detect(\"h\\u00e9llo\")[:encoding] }",
+    "error": "extconf.rb:3:in 'Kernel#`': No such file or directory - which (Errno::ENOENT)",
+    "when": "build",
+    "fix": "Install `libicu-devel`, `gcc-c++` and `which` in the build image, then copy the four ICU libraries (`libicudata`, `libicui18n`, `libicuuc`, `libicuio`, version 67) into the layer's `lib/` folder."
+  },
+  {
+    "slug": "hexapdf",
+    "name": "hexapdf",
+    "about": "PDF creation and editing",
+    "gems": [
+      "hexapdf"
+    ],
+    "requires": [
+      "hexapdf",
+      "stringio"
+    ],
+    "packages": [
+      "openssl-devel"
+    ],
+    "use": "{ hexapdf: HexaPDF::VERSION, pdf_bytes: (doc = HexaPDF::Document.new; doc.pages.add.canvas.font(\"Helvetica\", size: 12).text(\"Ruby on Lambda\", at: [20, 20]); doc.write(io = StringIO.new); io.size) }",
+    "error": "checking for pkg-config for openssl... not found",
+    "when": "build",
+    "fix": "hexapdf depends on the openssl gem, which compiles against OpenSSL headers. Install `openssl-devel` in the build image. The Lambda runtime already has the OpenSSL libraries."
+  },
+  {
+    "slug": "tiktoken_ruby",
+    "name": "tiktoken_ruby",
+    "about": "OpenAI tokenizer (Rust extension)",
+    "gems": [
+      "tiktoken_ruby"
+    ],
+    "requires": [
+      "tiktoken_ruby"
+    ],
+    "use": "{ tiktoken_ruby: Tiktoken::VERSION, tokens: Tiktoken.encoding_for_model(\"gpt-4o\").encode(\"Ruby on Lambda\").length }",
+    "fix": "Nothing extra. tiktoken_ruby ships ready-built Linux gems (it's a Rust extension), so no Rust toolchain is needed."
+  }
+]
