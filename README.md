@@ -3,6 +3,7 @@
   <source media="(prefers-color-scheme: dark)" srcset="https://navarasu.com/ruby-on-lambda/logo-dark.svg">
   <img height="64" alt="Ruby on Lambda" src="https://navarasu.com/ruby-on-lambda/logo.svg">
 </picture>
+<br>Ruby
 </h1>
 
 [![serverless](http://public.serverless.com/badges/v3.svg)](http://www.serverless.com)  [![npm](https://img.shields.io/npm/v/serverless-ruby-layer.svg)](https://www.npmjs.com/package/serverless-ruby-layer) [![Test](https://github.com/navarasu/serverless-ruby-layer/actions/workflows/test.yml/badge.svg)](https://github.com/navarasu/serverless-ruby-layer/actions/workflows/test.yml) [![Coverage Status](https://coveralls.io/repos/github/navarasu/serverless-ruby-layer/badge.svg?branch=master)](https://coveralls.io/github/navarasu/serverless-ruby-layer?branch=master) [![MIT License](https://img.shields.io/npm/l/serverless-ruby-layer)](https://github.com/navarasu/serverless-ruby-layer/blob/master/LICENSE)
@@ -44,6 +45,24 @@ functions:
 ```
 
 `use_docker: true` builds the gems in the Lambda build image, so native gems work. Running `sls deploy` deploys the gems in the `Gemfile` to a layer, and `handler.rb` can `require` them.
+
+## Usage
+
+Options go under `custom.rubyLayer` in `serverless.yml`. Each use case has a tested example:
+
+| Use case | Option | Example | Docs |
+|---|---|---|---|
+| Gems without native extensions, built with your local Ruby | none | [basic](https://github.com/navarasu/serverless-ruby-layer/tree/master/examples/basic) | [Docs](https://navarasu.com/ruby-on-lambda/quickstart/) |
+| Native gems (nokogiri, pg, grpc), built in the Lambda build image | `use_docker: true` | [use-docker](https://github.com/navarasu/serverless-ruby-layer/tree/master/examples/use-docker) | [Docs](https://navarasu.com/ruby-on-lambda/quickstart/#use-docker) |
+| System packages and libraries (mysql2, rbnacl) | `docker_yums`, `native_libs` | [mysql](https://github.com/navarasu/serverless-ruby-layer/tree/master/examples/mysql) | [Docs](https://navarasu.com/ruby-on-lambda/quickstart/#docker-yums-and-native-libs) |
+| Your own Dockerfile | `docker_file` | [use-docker-file](https://github.com/navarasu/serverless-ruby-layer/tree/master/examples/use-docker-file) | [Docs](https://navarasu.com/ruby-on-lambda/quickstart/#docker-file) |
+| Environment variables for the build | `environment` | [use-docker-with-environment](https://github.com/navarasu/serverless-ruby-layer/tree/master/examples/use-docker-with-environment) | [Docs](https://navarasu.com/ruby-on-lambda/quickstart/#environment) |
+| Layer only on some functions | `include_functions`, `exclude_functions` | [include](https://github.com/navarasu/serverless-ruby-layer/tree/master/examples/include-functions), [exclude](https://github.com/navarasu/serverless-ruby-layer/tree/master/examples/exclude-functions) | [Docs](https://navarasu.com/ruby-on-lambda/quickstart/#include-functions-and-exclude-functions) |
+| Skip development and test gems | Gemfile groups | [exclude-dev-test-gems](https://github.com/navarasu/serverless-ruby-layer/tree/master/examples/exclude-dev-test-gems) | [Docs](https://navarasu.com/ruby-on-lambda/quickstart/#gemfile-groups) |
+| `Bundler.require` with Gemfile.lock | none | [bundler-require-all](https://github.com/navarasu/serverless-ruby-layer/tree/master/examples/bundler-require-all) | [Docs](https://navarasu.com/ruby-on-lambda/quickstart/#gemfile-lock) |
+| arm64 (Graviton) | `provider.architecture: arm64` | [quickstart](https://github.com/navarasu/serverless-ruby-layer/tree/master/examples/quickstart) | [Docs](https://navarasu.com/ruby-on-lambda/arm64/) |
+
+All options: [Plugin options](https://navarasu.com/ruby-on-lambda/quickstart/#options)
 
 ## Gems that need help on Lambda
 
