@@ -1,0 +1,12 @@
+{
+  "name": "ruby-grpc",
+  "private": true,
+  "dependencies": {
+    "aws-cdk-lib": "^2.200.0",
+    "constructs": "^10.4.0"
+  },
+  "devDependencies": {
+    "aws-cdk": "^2.1000.0",
+    "tsx": "^4.20.0"
+  }
+}

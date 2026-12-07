@@ -1,0 +1,26 @@
+service: ruby-charlock-holmes
+
+plugins:
+  - serverless-ruby-layer
+
+provider:
+  name: aws
+  runtime: ruby3.4
+  architecture: arm64
+
+custom:
+  rubyLayer:
+    use_docker: true
+    docker_yums:
+      - libicu-devel
+      - gcc-c++
+      - which
+    native_libs:
+      - /usr/lib64/libicudata.so.67
+      - /usr/lib64/libicui18n.so.67
+      - /usr/lib64/libicuuc.so.67
+      - /usr/lib64/libicuio.so.67
+
+functions:
+  hello:
+    handler: handler.hello

@@ -1,0 +1,21 @@
+service: ruby-mysql2
+
+plugins:
+  - serverless-ruby-layer
+
+provider:
+  name: aws
+  runtime: ruby3.4
+  architecture: arm64
+
+custom:
+  rubyLayer:
+    use_docker: true
+    docker_yums:
+      - mariadb-connector-c-devel
+    native_libs:
+      - /usr/lib64/libmariadb.so.3
+
+functions:
+  hello:
+    handler: handler.hello

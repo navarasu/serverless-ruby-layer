@@ -1,0 +1,17 @@
+service: ruby-grpc
+
+plugins:
+  - serverless-ruby-layer
+
+provider:
+  name: aws
+  runtime: ruby3.4
+  architecture: arm64
+
+custom:
+  rubyLayer:
+    use_docker: true
+
+functions:
+  hello:
+    handler: handler.hello
