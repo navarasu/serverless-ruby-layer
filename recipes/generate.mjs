@@ -1,5 +1,6 @@
 // Writes one ready-to-deploy project per gem and tool from gems.json:
-//   recipes/<gem>/{serverless,sam,cdk,terraform,container}/
+//   recipes/<gem>/{serverless,sam,cdk,terraform,container}/          build-layer.sh copied into the project
+//   recipes/<gem>/{sam,cdk,terraform,container}-cli/                  `npx serverless-ruby-layer build` instead
 // Run: node recipes/generate.mjs   (then recipes/test.sh <gem> <tool> to build and invoke one locally)
 import { readFileSync, writeFileSync, mkdirSync, rmSync, chmodSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -7,6 +8,11 @@ import { dirname, join } from "node:path";
 const ROOT = dirname(new URL(import.meta.url).pathname);
 const RUNTIME = "ruby3.4";
 const BUILD_IMAGE = "public.ecr.aws/sam/build-ruby3.4:latest-arm64";
+const CLI = "serverless-ruby-layer@^1.9.0";
+// The same build as the Serverless plugin, as one command (bin/serverless-ruby-layer.js).
+const cliArgs = (g, dir, out) => ["build", dir, "--out", out, "--runtime", RUNTIME, "--arch", "arm64",
+  ...(g.packages ? ["--packages", g.packages.join(",")] : []), ...(g.libs ? ["--libs", g.libs.join(",")] : [])];
+const cliLine = (g, dir, out) => `npx --yes ${CLI} ${cliArgs(g, dir, out).join(" ")}`;
 const gems = JSON.parse(readFileSync(join(ROOT, "gems.json"), "utf8"));
 
 const gemfile = (g) => `source "https://rubygems.org"\n\n${g.gems.map((n) => `gem "${n}"`).join("\n")}\n`;
@@ -191,6 +197,54 @@ COPY handler.rb \${LAMBDA_TASK_ROOT}/
 CMD ["handler.hello"]
 `;
 
+const cliBuild = (g, what) => `#!/bin/bash
+# Builds ${what} with serverless-ruby-layer, in the AWS SAM build image (needs Docker and Node.js).
+set -euo pipefail
+cd "$(dirname "$0")"
+rm -rf build/layer
+${cliLine(g, "layer", "build/layer")}
+`;
+
+const cdkCliApp = (g) => `import { execFileSync } from "node:child_process";
+import { App, Stack, DockerImage } from "aws-cdk-lib";
+import * as lambda from "aws-cdk-lib/aws-lambda";
+
+const app = new App();
+const stack = new Stack(app, "ruby-${g.slug.replace(/_/g, "-")}");
+
+const gems = new lambda.LayerVersion(stack, "Gems", {
+  code: lambda.Code.fromAsset("layer", {
+    bundling: {
+      // serverless-ruby-layer builds the layer (in the AWS SAM build image); CDK needs an image name anyway
+      image: DockerImage.fromRegistry("${BUILD_IMAGE}"),
+      local: {
+        tryBundle(outputDir) {
+          execFileSync("npx", ${JSON.stringify(["--yes", CLI, ...cliArgs(g, "layer", "OUT")]).replace('"OUT"', "outputDir")}, { stdio: "inherit" });
+          return true;
+        },
+      },
+    },
+  }),
+  compatibleRuntimes: [lambda.Runtime.RUBY_3_4],
+  compatibleArchitectures: [lambda.Architecture.ARM_64],
+});
+
+new lambda.Function(stack, "Hello", {
+  runtime: lambda.Runtime.RUBY_3_4,
+  architecture: lambda.Architecture.ARM_64,
+  handler: "handler.hello",
+  code: lambda.Code.fromAsset("function"),
+  layers: [gems],
+});
+`;
+
+const cliDockerfile = `# build/layer is made by ./build.sh (serverless-ruby-layer, in the AWS SAM build image).
+FROM public.ecr.aws/lambda/ruby:3.4
+COPY build/layer/ /opt/
+COPY handler.rb \${LAMBDA_TASK_ROOT}/
+CMD ["handler.hello"]
+`;
+
 const write = (path, text, exec = false) => {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, text);
@@ -223,5 +277,23 @@ for (const g of gems) {
   write(join(d, "container/Gemfile"), gemfile(g));
   write(join(d, "container/build-layer.sh"), buildLayer(g), true);
   write(join(d, "container/handler.rb"), handler(g));
+
+  write(join(d, "sam-cli/template.yaml"), samTemplate(g));
+  write(join(d, "sam-cli/layer/Makefile"), `# sam build runs this: serverless-ruby-layer builds the layer in the AWS SAM build image (needs Node.js)\nbuild-GemLayer:\n\t${cliLine(g, ".", '"$(ARTIFACTS_DIR)"')}\n`);
+  write(join(d, "sam-cli/layer/Gemfile"), gemfile(g));
+  write(join(d, "sam-cli/function/handler.rb"), handler(g));
+  write(join(d, "cdk-cli/app.ts"), cdkCliApp(g));
+  write(join(d, "cdk-cli/cdk.json"), `{ "app": "npx tsx app.ts" }\n`);
+  write(join(d, "cdk-cli/package.json"), cdkPackage(g));
+  write(join(d, "cdk-cli/layer/Gemfile"), gemfile(g));
+  write(join(d, "cdk-cli/function/handler.rb"), handler(g));
+  write(join(d, "terraform-cli/main.tf"), tfMain(g));
+  write(join(d, "terraform-cli/build.sh"), cliBuild(g, "build/layer"), true);
+  write(join(d, "terraform-cli/layer/Gemfile"), gemfile(g));
+  write(join(d, "terraform-cli/function/handler.rb"), handler(g));
+  write(join(d, "container-cli/Dockerfile"), cliDockerfile);
+  write(join(d, "container-cli/build.sh"), cliBuild(g, "build/layer"), true);
+  write(join(d, "container-cli/layer/Gemfile"), gemfile(g));
+  write(join(d, "container-cli/handler.rb"), handler(g));
 }
-console.log(`generated ${gems.length} gems x 5 tools`);
+console.log(`generated ${gems.length} gems x 5 tools + 4 with the build command`);
