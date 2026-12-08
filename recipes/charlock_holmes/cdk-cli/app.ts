@@ -12,7 +12,14 @@ const gems = new lambda.LayerVersion(stack, "Gems", {
       image: DockerImage.fromRegistry("public.ecr.aws/sam/build-ruby3.4:latest-arm64"),
       local: {
         tryBundle(outputDir) {
-          execFileSync("npx", ["--yes","serverless-ruby-layer@^1.9.0","build","layer","--out",outputDir,"--runtime","ruby3.4","--arch","arm64","--packages","libicu-devel,gcc-c++,which","--libs","/usr/lib64/libicudata.so.67,/usr/lib64/libicui18n.so.67,/usr/lib64/libicuuc.so.67,/usr/lib64/libicuio.so.67"], { stdio: "inherit" });
+          execFileSync("npx", [
+            "--yes", "serverless-ruby-layer@^1.9.0", "build", "layer",
+            "--out", outputDir,
+            "--runtime", "ruby3.4",
+            "--arch", "arm64",
+            "--packages", "libicu-devel, gcc-c++, which",
+            "--libs", "/usr/lib64/libicudata.so.67, /usr/lib64/libicui18n.so.67, /usr/lib64/libicuuc.so.67, /usr/lib64/libicuio.so.67",
+          ], { stdio: "inherit" });
           return true;
         },
       },
