@@ -12,7 +12,12 @@ const gems = new lambda.LayerVersion(stack, "Gems", {
       image: DockerImage.fromRegistry("public.ecr.aws/sam/build-ruby3.4:latest-arm64"),
       local: {
         tryBundle(outputDir) {
-          execFileSync("npx", ["--yes","serverless-ruby-layer@^1.9.0","build","layer","--out",outputDir,"--runtime","ruby3.4","--arch","arm64"], { stdio: "inherit" });
+          execFileSync("npx", [
+            "--yes", "serverless-ruby-layer@^1.9.0", "build", "layer",
+            "--out", outputDir,
+            "--runtime", "ruby3.4",
+            "--arch", "arm64",
+          ], { stdio: "inherit" });
           return true;
         },
       },

@@ -12,7 +12,11 @@ const CLI = "serverless-ruby-layer@^1.9.0";
 // The same build as the Serverless plugin, as one command (bin/serverless-ruby-layer.js).
 const cliArgs = (g, dir, out) => ["build", dir, "--out", out, "--runtime", RUNTIME, "--arch", "arm64",
   ...(g.packages ? ["--packages", g.packages.join(",")] : []), ...(g.libs ? ["--libs", g.libs.join(",")] : [])];
-const cliLine = (g, dir, out) => `npx --yes ${CLI} ${cliArgs(g, dir, out).join(" ")}`;
+const cliLine = (g, dir, out, indent = "  ") => {
+  const a = cliArgs(g, dir, out), lines = [`npx --yes ${CLI} ${a.slice(0, 4).join(" ")}`];
+  for (let i = 4; i < a.length; i += 2) lines.push(`${indent}${a[i]} ${a[i + 1]}`);
+  return lines.join(" \\\n");
+};
 const gems = JSON.parse(readFileSync(join(ROOT, "gems.json"), "utf8"));
 
 const gemfile = (g) => `source "https://rubygems.org"\n\n${g.gems.map((n) => `gem "${n}"`).join("\n")}\n`;
@@ -198,7 +202,7 @@ CMD ["handler.hello"]
 `;
 
 const cliBuild = (g, what) => `#!/bin/bash
-# Builds ${what} with serverless-ruby-layer, in the AWS SAM build image (needs Docker and Node.js).
+# Builds ${what} with serverless-ruby-layer (needs Docker and Node.js).
 set -euo pipefail
 cd "$(dirname "$0")"
 rm -rf build/layer
@@ -219,7 +223,9 @@ const gems = new lambda.LayerVersion(stack, "Gems", {
       image: DockerImage.fromRegistry("${BUILD_IMAGE}"),
       local: {
         tryBundle(outputDir) {
-          execFileSync("npx", ${JSON.stringify(["--yes", CLI, ...cliArgs(g, "layer", "OUT")]).replace('"OUT"', "outputDir")}, { stdio: "inherit" });
+          execFileSync("npx", [
+            ${JSON.stringify(["--yes", CLI, ...cliArgs(g, "layer", "OUT")]).slice(1, -1).replace('"OUT"', "outputDir").replace(/,/g, ", ").replace(/, (?="--)/g, ",\n            ")},
+          ], { stdio: "inherit" });
           return true;
         },
       },
@@ -279,7 +285,7 @@ for (const g of gems) {
   write(join(d, "container/handler.rb"), handler(g));
 
   write(join(d, "sam-cli/template.yaml"), samTemplate(g));
-  write(join(d, "sam-cli/layer/Makefile"), `# sam build runs this: serverless-ruby-layer builds the layer in the AWS SAM build image (needs Node.js)\nbuild-GemLayer:\n\t${cliLine(g, ".", '"$(ARTIFACTS_DIR)"')}\n`);
+  write(join(d, "sam-cli/layer/Makefile"), `# sam build runs this (needs Docker and Node.js)\nbuild-GemLayer:\n\t${cliLine(g, ".", '"$(ARTIFACTS_DIR)"', "\t  ")}\n`);
   write(join(d, "sam-cli/layer/Gemfile"), gemfile(g));
   write(join(d, "sam-cli/function/handler.rb"), handler(g));
   write(join(d, "cdk-cli/app.ts"), cdkCliApp(g));
