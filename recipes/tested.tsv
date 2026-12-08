@@ -19,8 +19,8 @@ hexapdf	sam	2026-12-07	{"hexapdf":"1.11.2","pdf_bytes":2426}
 hexapdf	serverless	2026-12-07	{"hexapdf":"1.11.2","pdf_bytes":2426}
 hexapdf	terraform	2026-12-07	{"hexapdf":"1.11.2","pdf_bytes":2426}
 mysql2	cdk	2026-12-07	{"mysql2":"0.5.7","client":"3.3.10"}
-mysql2	container	2026-12-07	{"mysql2":"0.5.7","client":"3.3.10"}
-mysql2	sam	2026-12-07	{"mysql2":"0.5.7","client":"3.3.10"}
+mysql2	container	2026-12-08	{"mysql2":"0.5.7","client":"3.3.10"}
+mysql2	sam	2026-12-08	{"mysql2":"0.5.7","client":"3.3.10"}
 mysql2	serverless	2026-12-07	{"mysql2":"0.5.7","client":"3.3.10"}
 mysql2	terraform	2026-12-07	{"mysql2":"0.5.7","client":"3.3.10"}
 nokogiri	cdk	2026-12-07	{"nokogiri":"1.19.7","title":"Ruby on Lambda"}
@@ -34,8 +34,8 @@ oj	sam	2026-12-07	{"oj":"3.17.8","json":"{\"fast\":true}"}
 oj	serverless	2026-12-07	{"oj":"3.17.8","json":"{\"fast\":true}"}
 oj	terraform	2026-12-07	{"oj":"3.17.8","json":"{\"fast\":true}"}
 pg	cdk	2026-12-07	{"pg":"1.7.1","libpq":190000}
-pg	container	2026-12-07	{"pg":"1.7.1","libpq":190000}
-pg	sam	2026-12-07	{"pg":"1.7.1","libpq":190000}
+pg	container	2026-12-08	{"pg":"1.7.1","libpq":190000}
+pg	sam	2026-12-08	{"pg":"1.7.1","libpq":190000}
 pg	serverless	2026-12-07	{"pg":"1.7.1","libpq":190000}
 pg	terraform	2026-12-07	{"pg":"1.7.1","libpq":190000}
 rbnacl	cdk	2026-12-07	{"rbnacl":"7.1.2","roundtrip":"secret"}
