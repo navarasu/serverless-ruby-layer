@@ -1,6 +1,6 @@
 {
   "name": "serverless-ruby-layer",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "Serverless plugin to bundle Ruby gems from your Gemfile into an AWS Lambda layer, native gems included. Serverless v3/v4, Ruby 3.3-4.0, x86_64 and arm64",
   "main": "index.js",
   "bin": {

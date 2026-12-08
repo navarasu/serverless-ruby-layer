@@ -85,13 +85,21 @@ The plugin runs `bundle install` with your `Gemfile` (and `Gemfile.lock`, if the
 
 The layer zip holds the gems in `ruby/gems/<version>` (for example `ruby/gems/3.4.0`) and native libraries in `lib`. Lambda unpacks it to `/opt`, and the Ruby runtime already searches `/opt/ruby/gems/<version>` and `/opt/lib`, so no `GEM_PATH` or `LD_LIBRARY_PATH` is needed. The layer is marked with the function's runtime and architecture.
 
+## Without Serverless
+
+For AWS SAM, AWS CDK, Terraform or a container image, one command builds the same layer from the `Gemfile` in the current folder (needs Docker and Node.js):
+
+```sh
+npx serverless-ruby-layer build --out build/layer --runtime ruby3.4 --arch arm64
+```
+
+The plugin's options are flags: `--packages` (`docker_yums`), `--libs` (`native_libs`), `--env` (`environment`), `--docker-file`, `--ignore-gemfile-lock` and `--no-docker`. `--out` takes a folder or a `.zip` file. The guides show it in a full project: [AWS SAM](https://navarasu.com/ruby-on-lambda/guides/sam/), [AWS CDK](https://navarasu.com/ruby-on-lambda/guides/cdk/), [Terraform](https://navarasu.com/ruby-on-lambda/guides/terraform/) and [container images](https://navarasu.com/ruby-on-lambda/guides/container-image/).
+
 ## Gems
 
 Ruby gems that need help on Lambda. Each page has the error you'll see, the fix, and tested examples for the Serverless Framework, AWS SAM, AWS CDK, Terraform and container images:
 
 [pg](https://navarasu.com/ruby-on-lambda/gems/pg/) · [mysql2](https://navarasu.com/ruby-on-lambda/gems/mysql2/) · [trilogy](https://navarasu.com/ruby-on-lambda/gems/trilogy/) · [sqlite3](https://navarasu.com/ruby-on-lambda/gems/sqlite3/) · [nokogiri](https://navarasu.com/ruby-on-lambda/gems/nokogiri/) · [bcrypt](https://navarasu.com/ruby-on-lambda/gems/bcrypt/) · [oj](https://navarasu.com/ruby-on-lambda/gems/oj/) · [grpc](https://navarasu.com/ruby-on-lambda/gems/grpc/) · [rbnacl](https://navarasu.com/ruby-on-lambda/gems/rbnacl/) · [charlock_holmes](https://navarasu.com/ruby-on-lambda/gems/charlock_holmes/) · [hexapdf](https://navarasu.com/ruby-on-lambda/gems/hexapdf/) · [tiktoken_ruby](https://navarasu.com/ruby-on-lambda/gems/tiktoken_ruby/)
-
-Not using Serverless? See the guides for [AWS SAM](https://navarasu.com/ruby-on-lambda/guides/sam/), [AWS CDK](https://navarasu.com/ruby-on-lambda/guides/cdk/), [Terraform](https://navarasu.com/ruby-on-lambda/guides/terraform/) and [container images](https://navarasu.com/ruby-on-lambda/guides/container-image/).
 
 ## Contributing
 

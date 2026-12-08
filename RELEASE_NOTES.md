@@ -1,5 +1,13 @@
 # Release notes
 
+## [1.9.0](https://www.npmjs.com/package/serverless-ruby-layer/v/1.9.0): Build Command Release
+* `npx serverless-ruby-layer build`: the plugin's layer build as one command, for AWS SAM, AWS CDK, Terraform and
+  container images. It takes the plugin's options as flags (`--packages`, `--libs`, `--env`, `--docker-file`,
+  `--ignore-gemfile-lock`, `--no-docker`, `--runtime`, `--arch`) and writes a layer folder or a `.zip`
+* The SAM, CDK, Terraform and container examples for all 12 gems use the command; the copy-the-script versions stay
+  for builds without Node.js. Both skip the `development` and `test` Gemfile groups, as the plugin does
+* Removed two debug lines that printed the build container id and the Bundler version
+
 ## [1.8.0](https://www.npmjs.com/package/serverless-ruby-layer/v/1.8.0): arm64 and AWS SDK Release
 * Gems are packed into `ruby/gems/<version>` in the layer, the path Lambda's Ruby runtimes already search, so
   the plugin no longer sets `GEM_PATH`. The AWS SDK gems that come with the runtime (`aws-sdk-*`) load again on
